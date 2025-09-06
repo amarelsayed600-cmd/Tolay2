@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tolay Patisserie - Premium Pastries & Beverages</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #37af99;
+            --secondary-color: #06273c;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #06273c;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #06273c;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #06273c;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(45, 114, 212, 0.9), transparent);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.1)"/><circle cx="80" cy="80" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="40" cy="60" r="1.5" fill="rgba(255,255,255,0.1)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.8;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button {
+            background-color: #1f2937;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.795);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Featured Image */
+        .hero-image {
+            position: absolute;
+            right: -10%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 500px;
+            height: 500px;
+            opacity: 0.1;
+            animation: rotate 20s infinite linear;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        @keyframes rotate {
+            from { transform: translateY(-50%) rotate(0deg); }
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: var(--bg-light);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: #1f2937;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+        }
+
+        /* Menu Section */
+        .menu {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-btn {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(2, 2, 2, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+
+        .menu-item-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .menu-item p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .menu-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .order-btn {
+            background-color: #1f2937;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .order-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 100px 0;
+            background: var(--bg-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: var(--text-dark);
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .submit-btn {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: 600;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .menu-categories {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <nav class="container">
+            <div class="logo">
+                <div class="logo-icon">T</div>
+                <div class="logo-text">Tolay</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Tolay Patisserie</h1>
+                <p class="hero-subtitle">Premium Pastries & Artisan Beverages</p>
+                <p class="hero-description">Experience the perfect blend of traditional Middle Eastern flavors and modern culinary artistry. From handcrafted pastries to signature layered drinks, every creation tells a story of passion and excellence.</p>
+                <a href="#menu" class="cta-button">Explore Our Menu</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="images.jpeg" alt="Elegant Middle Eastern patisserie storefront with warm lighting and traditional Arabic calligraphy signage displaying Tolay branding" />
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Our Story</h2>
+                    <p>Tolay Patisserie was born from a passion for creating exceptional culinary experiences that bridge cultures and traditions. Our journey began with a simple vision: to craft the finest pastries and beverages using authentic recipes passed down through generations, while embracing modern techniques and presentation.</p>
+                    <p>Every item on our menu is carefully prepared by skilled artisans who understand that great food is not just about taste—it's about creating moments of joy and connection. From our signature layered drinks to our exquisite desserts, we believe in the power of quality ingredients and meticulous craftsmanship.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                            <div>
+                                <h4>Fresh Ingredients</h4>
+                                <p>Premium quality, locally sourced</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                            <div>
+                                <h4>Made with Love</h4>
+                                <p>Handcrafted with passion</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-star"></i></div>
+                            <div>
+                                <h4>Award Winning</h4>
+                                <p>Recognized for excellence</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <h4>Always Fresh</h4>
+                                <p>Made daily with care</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="774a70a9feea43637ae0f9d7905b3b27.jpg" alt="Interior view of Tolay Patisserie showing elegant seating area with modern Middle Eastern decor, warm ambient lighting, and display cases filled with colorful pastries and layered drinks" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Menu</h2>
+                <p>Discover our carefully curated selection of pastries, beverages, and desserts, each crafted with the finest ingredients and traditional techniques.</p>
+            </div>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="beverages">Signature Drinks</button>
+                <button class="category-btn" data-category="pastries">Pastries</button>
+                <button class="category-btn" data-category="desserts">Desserts</button>
+                <button class="category-btn" data-category="specialty">Specialty Items</button>
+            </div>
+
+            <div class="menu-grid" id="menu-items">
+                <!-- Beverages -->
+                <div class="menu-item" data-category="beverages">
+                    <div class="menu-item-image">
+                        <img src="images (2).jpeg" alt="Layered blue and white beverage in tall glass with ice cubes and mint garnish, showcasing beautiful gradient colors typical of Tolay signature drinks" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Ocean Breeze Layered Drink</h3>
+                        <p>A refreshing blend of tropical fruits with our signature layering technique, creating a beautiful blue gradient that tastes as amazing as it looks.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">120,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="beverages">
+                    <div class="menu-item-image">
+                        <img src="images (3).jpeg" alt="Red and yellow layered beverage in clear glass with fresh fruit garnish and colorful straw, displaying vibrant sunset colors" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Sunset Paradise</h3>
+                        <p>A warm blend of passion fruit and mango with hints of citrus, layered to perfection with natural fruit juices and premium syrups.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">100,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="beverages">
+                    <div class="menu-item-image">
+                        <img src="images (4).jpeg" alt="Creamy brown bubble tea with tapioca pearls in clear glass, topped with foam and served with wide straw, showing rich caramel-like color" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Traditional Bubble Tea</h3>
+                        <p>Classic milk tea with chewy tapioca pearls, available in various flavors including taro, brown sugar, and matcha.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">100,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pastries -->
+                <div class="menu-item" data-category="pastries" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="ef118d128acae5b4c99093ff4472a274.jpg" alt="Golden flaky croissants arranged on wooden board with butter and jam, showing perfect layers and buttery texture in warm bakery lighting" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Artisan Croissants</h3>
+                        <p>Buttery, flaky croissants baked fresh daily. Available in classic, chocolate, and almond varieties.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">80,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pastries" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="7ed85e3fc962d1dce13b0fad7d87b190.jpg" alt="Traditional Middle Eastern pastries with nuts and honey syrup arranged on ornate silver platter, showing golden brown phyllo dough layers" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Baklava Selection</h3>
+                        <p>Traditional layered pastry with nuts and sweet syrup, made using family recipes passed down through generations.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">$70,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="pastries" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="368f1cc5121ef68890736f05a1f3e20d.jpg" alt="Assorted Danish pastries with fruit and cream fillings displayed in bakery case, showing colorful toppings and glazed surfaces" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Danish Pastries</h3>
+                        <p>Light and airy pastries filled with seasonal fruits, cream cheese, or our signature custard blend.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">70,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desserts -->
+                <div class="menu-item" data-category="desserts" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="ad9d179d29a1c33978878e544f5f9b1f.jpg" alt="Elegant chocolate and vanilla layered cake slice on white plate with gold fork, decorated with chocolate shavings and berry garnish" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Signature Layer Cake</h3>
+                        <p>Our famous multi-layer cake with alternating chocolate and vanilla sponge, filled with premium Belgian chocolate ganache.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">45,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="desserts" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="d88e7efa76f98f4d5e5ad5c28a7dd6de.jpg" alt="Individual chocolate dessert cups with rich mousse and decorative toppings arranged on marble surface, showing professional presentation" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Chocolate Mousse Cups</h3>
+                        <p>Rich and velvety chocolate mousse made with premium cocoa, topped with fresh whipped cream and chocolate curls.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">50,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="desserts" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="670e1c42dcd3272a0f216c326394da44.jpg" alt="Colorful macarons arranged in gift box with tissue paper, showing various flavors in pastel colors with smooth shells and filled centers" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>French Macarons</h3>
+                        <p>Delicate almond cookies with smooth shells and creamy fillings in flavors like rose, pistachio, and lavender honey.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">80,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Specialty -->
+                <div class="menu-item" data-category="specialty" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="47a0ee0c026bfb76874fc246db2cdf01.jpg" alt="Assorted Middle Eastern nuts and dried fruits in wooden bowls arranged on rustic wooden table with Arabic coffee pot" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Traditional Mezze Platter</h3>
+                        <p>A selection of premium nuts, dried fruits, and traditional Middle Eastern sweets, perfect for sharing.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">120,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="specialty" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="c521b138eb232c111ee420a0ca41f874.jpg" alt="Traditional Arabic coffee service with small cups, dates, and ornate brass coffee pot on decorative tray with Middle Eastern patterns" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Arabic Coffee Experience</h3>
+                        <p>Traditional cardamom-infused coffee served with dates and traditional sweets, prepared using authentic methods.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">100,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-item" data-category="specialty" style="display: none;">
+                    <div class="menu-item-image">
+                        <img src="e62ba4f1f255c05db963f504e080ed8e.jpg" alt="Custom celebration cake being decorated by pastry chef in white uniform, showing intricate piping work and colorful decorations" />
+                    </div>
+                    <div class="menu-item-content">
+                        <h3>Custom Celebration Cakes</h3>
+                        >Bespoke cakes for special occasions, designed and crafted to your specifications with our signature flavors and decorations.</p>
+                        <div class="menu-item-footer">
+                            <span class="price">120,00L.E</span>
+                            <button class="order-btn">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Gallery</h2>
+                <p>Take a visual journey through our culinary creations and the warm atmosphere of our patisserie.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="ffe57de7135d8ac709f8390a862a2791.jpg" alt="Close-up view of pastry chef hands carefully decorating intricate cake with precision piping and artistic detail work in professional kitchen" />
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="25ea26dec6602f99d01e921ae423d648.jpg" alt="Overhead view of colorful ingredient display including fresh fruits, nuts, spices, and chocolate arranged artistically on marble countertop" />
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="7ed85e3fc962d1dce13b0fad7d87b190.jpg" alt="Elegant table setting with multiple layered drinks in various colors, pastries on tiered stands, and fresh flowers in upscale cafe environment" />
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="c5fab19e8b9bb3b05ef8877208d170aa.jpg" alt="Professional food photography setup showing beautifully plated desserts with dramatic lighting and artistic presentation on dark background" />
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="26e2243f0fa052bf35cba5bd3b3b0ea5.jpg" alt="Happy customers enjoying their experience at Tolay Patisserie, sitting at modern tables with their beverages and pastries, smiling and conversing" />
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="0edadce71ab0df1242298f3483ec941e.jpg" alt="Behind the scenes view of busy kitchen with multiple chefs working on various preparations, showing organized workflow and professional equipment" />
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h2>Visit Us</h2>
+                    <p>Experience the magic of Tolay Patisserie in person. We're located in the heart of the city, ready to serve you our finest creations.</p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Address</h4>
+                            <p>Between the schools, the city of Tala, in the Monufia Governorate.<br></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+01 080356108</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@tolaypatisserie.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Hours</h4>
+                            <p>Everyday: 9:00 AM - 12:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Get In Touch</h3>
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="Your Phone Number">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" placeholder="Tell us how we can help you..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p>&copy; 2024 Tolay Patisserie. All rights reserved. | Crafted with passion and precision</p>
+        </div>
+    </footer>
+
+    <!-- Modal for Gallery -->
+    <div class="modal" id="gallery-modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-content">
+            <img id="modal-image" src="" alt="">
+        </div>
+    </div>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            const loading = document.getElementById('loading');
+            setTimeout(() => {
+                loading.classList.add('fade-out');
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                }, 500);
+            }, 1500);
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header Scroll Effect
+        let lastScrollTop = 0;
+        const header = document.getElementById('header');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            
+            if (scrollTop > 50) {
+                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'var(--white)';
+                header.style.backdropFilter = 'none';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // Menu Category Filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                // Add active class to clicked button
+                btn.classList.add('active');
+
+                const category = btn.getAttribute('data-category');
+
+                // Show/hide menu items
+                menuItems.forEach(item => {
+                    if (item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                        item.style.animation = 'fadeInUp 0.5s ease';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Gallery Modal
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const modal = document.getElementById('gallery-modal');
+        const modalImage = document.getElementById('modal-image');
+        const closeModal = document.querySelector('.close-modal');
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                modal.style.display = 'block';
+                modalImage.src = item.src;
+                modalImage.alt = item.alt;
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Contact Form Submission
+        const contactForm = document.getElementById('contact-form');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const message = formData.get('message');
+
+            // Simple form validation
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Simulate form submission
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                alert('Thank you for your message! We will get back to you soon.');
+                contactForm.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        });
+
+        // Order Button Functionality
+        const orderBtns = document.querySelectorAll('.order-btn');
+
+        orderBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const menuItem = this.closest('.menu-item');
+                const itemName = menuItem.querySelector('h3').textContent;
+                const itemPrice = menuItem.querySelector('.price').textContent;
+                
+                // Simple order simulation
+                const originalText = this.textContent;
+                this.textContent = 'Added!';
+                this.style.background = '#10b981';
+                
+                setTimeout(() => {
+                    this.textContent = originalText;
+                    this.style.background = '';
+                }, 1500);
+                
+                // You could integrate with a real ordering system here
+                console.log(`Added to order: ${itemName} - ${itemPrice}`);
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for scroll animations
+        document.querySelectorAll('.menu-item, .gallery-item, .about-content > *, .contact-content > *').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Animate hamburger menu
+            const spans = mobileMenu.querySelectorAll('span');
+            spans.forEach((span, index) => {
+                span.style.transform = navLinks.classList.contains('active') 
+                    ? `rotate(${index === 1 ? 0 : index === 0 ? 45 : -45}deg) translate(${index === 1 ? 0 : index === 0 ? 5 : -5}px, ${index === 1 ? 0 : index === 0 ? 5 : -5}px)`
+                    : 'none';
+                span.style.opacity = navLinks.classList.contains('active') && index === 1 ? '0' : '1';
+            });
+        });
+
+        // Add mobile styles for nav links
+        if (window.innerWidth <= 768) {
+            const style = document.createElement('style');
+            style.textContent = `
+                .nav-links.active {
+                    display: flex;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    background: white;
+                    flex-direction: column;
+                    padding: 20px;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+                    animation: slideDown 0.3s ease;
+                }
+                
+                @keyframes slideDown {
+                    from {
+                        opacity: 0;
+                        transform: translateY(-20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Parallax Effect for Hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero-image');
+            
+            parallaxElements.forEach(element => {
+                const speed = 0.5;
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Typing effect for hero subtitle
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect after page load
+        setTimeout(() => {
+            const heroSubtitle = document.querySelector('.hero-subtitle');
+            if (heroSubtitle) {
+                const originalText = heroSubtitle.textContent;
+                typeWriter(heroSubtitle, originalText, 50);
+            }
+        }, 2000);
+
+        // JavaScript-based Responsiveness
+        function applyResponsiveStyles() {
+            const width = window.innerWidth;
+            const heroH1 = document.querySelector('.hero h1');
+            const heroSubtitle = document.querySelector('.hero-subtitle');
+            const heroDescription = document.querySelector('.hero-description');
+            const aboutContent = document.querySelector('.about-content');
+            const menuGrid = document.querySelector('.menu-grid');
+            const galleryGrid = document.querySelector('.gallery-grid');
+            const contactContent = document.querySelector('.contact-content');
+            const navLinks = document.querySelector('.nav-links');
+            const mobileMenu = document.querySelector('.mobile-menu');
+
+            if (width <= 768) {
+                // Mobile styles
+                if (heroH1) heroH1.style.fontSize = '2.5rem';
+                if (heroSubtitle) heroSubtitle.style.fontSize = '1.2rem';
+                if (heroDescription) heroDescription.style.fontSize = '1rem';
+                if (aboutContent) aboutContent.style.gridTemplateColumns = '1fr';
+                if (menuGrid) menuGrid.style.gridTemplateColumns = '1fr';
+                if (galleryGrid) galleryGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(250px, 1fr))';
+                if (contactContent) contactContent.style.gridTemplateColumns = '1fr';
+                if (navLinks) navLinks.style.display = 'none';
+                if (mobileMenu) mobileMenu.style.display = 'flex';
+                // Hide hero image on mobile
+                const heroImage = document.querySelector('.hero-image');
+                if (heroImage) heroImage.style.display = 'none';
+                // Adjust about features
+                const aboutFeatures = document.querySelector('.about-features');
+                if (aboutFeatures) aboutFeatures.style.gridTemplateColumns = '1fr';
+            } else {
+                // Desktop styles
+                if (heroH1) heroH1.style.fontSize = '4rem';
+                if (heroSubtitle) heroSubtitle.style.fontSize = '1.5rem';
+                if (heroDescription) heroDescription.style.fontSize = '1.1rem';
+                if (aboutContent) aboutContent.style.gridTemplateColumns = '1fr 1fr';
+                if (menuGrid) menuGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(350px, 1fr))';
+                if (galleryGrid) galleryGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(300px, 1fr))';
+                if (contactContent) contactContent.style.gridTemplateColumns = '1fr 1fr';
+                if (navLinks) navLinks.style.display = 'flex';
+                if (mobileMenu) mobileMenu.style.display = 'none';
+                // Show hero image on desktop
+                const heroImage = document.querySelector('.hero-image');
+                if (heroImage) heroImage.style.display = 'block';
+                // Adjust about features
+                const aboutFeatures = document.querySelector('.about-features');
+                if (aboutFeatures) aboutFeatures.style.gridTemplateColumns = '1fr 1fr';
+            }
+        }
+
+        // Apply on load
+        window.addEventListener('load', applyResponsiveStyles);
+        // Apply on resize
+        window.addEventListener('resize', applyResponsiveStyles);
+    </script>
+</body>
+</html>
